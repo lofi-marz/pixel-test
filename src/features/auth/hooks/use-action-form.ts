@@ -15,7 +15,6 @@ export function useActionForm<T extends Result | null, U extends ZodRawShape>({
   action,
   schema,
   defaultValues,
-  
 }: {
   action: (prevState: T | null, formData: FormData) => Promise<T | null>;
   schema: ZodObject<U>;
@@ -46,6 +45,8 @@ export function useActionForm<T extends Result | null, U extends ZodRawShape>({
     )(e);
   }, []);
   const rootMessage = form.formState.errors?.root?.message;
+  const success = state?.success && form.formState.isSubmitSuccessful;
+
   return {
     form,
     startTransition,
@@ -53,5 +54,6 @@ export function useActionForm<T extends Result | null, U extends ZodRawShape>({
     pending,
     handleSubmit,
     rootMessage,
+    success,
   };
 }

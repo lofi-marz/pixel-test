@@ -24,9 +24,8 @@ export async function gqlFetch<Result, Variables>({
   variables?: Variables;
   tags?: string[];
 }): Promise<{ status: number; body: Result } | never> {
-  console.log("GQL Fetch:", { query, variables });
   try {
-    const result = await fetch("https://asktask-api.stagelab.co.uk/graphql", {
+    const result = await fetch(API_URL, {
       method: "POST",
       headers: {
         accept: "*/*",

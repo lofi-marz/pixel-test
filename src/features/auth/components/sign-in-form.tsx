@@ -13,13 +13,24 @@ import {
 } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { useActionForm } from "../hooks/use-action-form";
+import { useEffect } from "react";
+import { toast } from "sonner";
+import { useRouter } from "next/navigation";
 
 export function SignInForm() {
-  const { form, formAction, pending, handleSubmit } = useActionForm({
+  const router = useRouter();
+  const { form, formAction, pending, success, handleSubmit } = useActionForm({
     action: loginAction,
     schema: loginFormSchema,
     defaultValues: { email: "", password: "" },
   });
+  useEffect(() => {
+    if (success) {
+      toast.success("Logged in successfully");
+      router.push("/");
+      form.reset();
+    }
+  }, [success]);
   return (
     <Form {...form}>
       <form
