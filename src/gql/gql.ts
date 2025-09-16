@@ -21,6 +21,7 @@ type Documents = {
     "\n  mutation Login($email: String!, $password: String!) {\n    login(email: $email, password: $password) {\n      unReadMessages\n      user {\n        ...User\n      }\n    }\n  }\n": typeof types.LoginDocument,
     "\n  mutation VerifyCode($code: String, $email: String) {\n    verifyCode(code: $code, email: $email) {\n      code\n      success\n    }\n  }\n": typeof types.VerifyCodeDocument,
     "\n  query TaskList($skip: Int, $limit: Int) {\n    taskList(skip: $skip, limit: $limit) {\n      ...Task\n    }\n  }\n": typeof types.TaskListDocument,
+    "\n  query GetUserTasks($userId: ID) {\n    getUserTasks(user_id: $userId) {\n      ...Task\n    }\n  }\n": typeof types.GetUserTasksDocument,
     "\n  query CheckEmailExists($email: String) {\n    checkEmailExists(email: $email) {\n      _id\n    }\n  }\n": typeof types.CheckEmailExistsDocument,
     "\n  query CurrentUser {\n    currentUser {\n      user {\n        ...User\n      }\n    }\n  }\n": typeof types.CurrentUserDocument,
 };
@@ -31,6 +32,7 @@ const documents: Documents = {
     "\n  mutation Login($email: String!, $password: String!) {\n    login(email: $email, password: $password) {\n      unReadMessages\n      user {\n        ...User\n      }\n    }\n  }\n": types.LoginDocument,
     "\n  mutation VerifyCode($code: String, $email: String) {\n    verifyCode(code: $code, email: $email) {\n      code\n      success\n    }\n  }\n": types.VerifyCodeDocument,
     "\n  query TaskList($skip: Int, $limit: Int) {\n    taskList(skip: $skip, limit: $limit) {\n      ...Task\n    }\n  }\n": types.TaskListDocument,
+    "\n  query GetUserTasks($userId: ID) {\n    getUserTasks(user_id: $userId) {\n      ...Task\n    }\n  }\n": types.GetUserTasksDocument,
     "\n  query CheckEmailExists($email: String) {\n    checkEmailExists(email: $email) {\n      _id\n    }\n  }\n": types.CheckEmailExistsDocument,
     "\n  query CurrentUser {\n    currentUser {\n      user {\n        ...User\n      }\n    }\n  }\n": types.CurrentUserDocument,
 };
@@ -59,6 +61,10 @@ export function graphql(source: "\n  mutation VerifyCode($code: String, $email: 
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */
 export function graphql(source: "\n  query TaskList($skip: Int, $limit: Int) {\n    taskList(skip: $skip, limit: $limit) {\n      ...Task\n    }\n  }\n"): typeof import('./graphql').TaskListDocument;
+/**
+ * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
+ */
+export function graphql(source: "\n  query GetUserTasks($userId: ID) {\n    getUserTasks(user_id: $userId) {\n      ...Task\n    }\n  }\n"): typeof import('./graphql').GetUserTasksDocument;
 /**
  * The graphql function is used to parse GraphQL queries into a document that can be used by GraphQL clients.
  */

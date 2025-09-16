@@ -5,7 +5,7 @@ export function taskStatusToLabel(status: EnumTaskStatus | "UNKNOWN" | null) {
     case "NEW":
       return "New";
     case "OFFER_ACCEPTED":
-      return "In Progress";
+      return "Offer Accepted";
     case "COMPLETED":
       return "Completed";
     default:

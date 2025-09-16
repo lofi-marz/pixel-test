@@ -7,20 +7,20 @@ import { taskStatusToLabel } from "../utils";
 export function TasksDisplay({ tasks }: { tasks: Task[] }) {
   const groupedTasks = groupBy(
     tasks,
-    (task) => task.status ?? ("UNKNOWN" as const)
+    (task) => task.status ?? ("UNKNOWN" as const),
   );
 
   const allColumnNames = [
     "UNKNOWN",
-    "COMPLETED",
     "NEW",
     "OFFER_ACCEPTED",
+    "COMPLETED",
   ] as const;
   const allColumns = allColumnNames.map(
-    (name) => [name, groupedTasks[name] || []] as const
+    (name) => [name, groupedTasks[name] || []] as const,
   );
   return (
-    <div className="grid grid-cols-4">
+    <div className="grid min-h-96 grid-cols-4">
       {allColumns.map(([status, tasks]) => (
         <div key={status} className="p-4">
           <h2>{taskStatusToLabel(status)}</h2>

@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { gqlFetch } from "../graphql/api";
 import { getCurrentUserQuery } from "../tasks/graphql/queries/user";
+import { getFragmentData } from "@/gql";
+import { userFragment } from "../tasks/graphql/fragments/user";
 
 export async function getCurrentUser() {
   try {
@@ -11,7 +13,7 @@ export async function getCurrentUser() {
       headers: { Authorization: token },
     });
     if (res.body?.currentUser?.user) {
-      return res.body.currentUser.user;
+      return getFragmentData(userFragment, res.body.currentUser.user);
     }
     return null;
   } catch (error) {

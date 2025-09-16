@@ -27,8 +27,8 @@ export function SignInForm() {
   useEffect(() => {
     if (success) {
       toast.success("Logged in successfully");
-      router.push("/");
       form.reset();
+      router.push("/");
     }
   }, [success]);
   return (

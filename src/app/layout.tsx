@@ -29,7 +29,9 @@ export default function RootLayout({
     <html lang="en">
       <body className={cn(geistSans.variable, geistMono.variable)}>
         <Nav />
-        <main>{children}</main>
+        <main className="flex w-full flex-col items-center px-24 font-sans">
+          {children}
+        </main>
         <Toaster />
       </body>
     </html>

@@ -7,3 +7,11 @@ export const getPublicTasksQuery = graphql(`
     }
   }
 `);
+
+export const getUserTasksQuery = graphql(`
+  query GetUserTasks($userId: ID) {
+    getUserTasks(user_id: $userId) {
+      ...Task
+    }
+  }
+`);
