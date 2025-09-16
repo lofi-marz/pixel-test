@@ -1,11 +1,7 @@
 import { TypedDocumentString } from "@/gql/graphql";
 import { API_URL } from "./consts";
 
-export async function gqlFetch<
-  Result,
-  Variables,
-  Admin extends boolean | undefined,
->({
+export async function gqlFetch<Result, Variables>({
   cache = "force-cache",
   headers,
   query,
@@ -19,10 +15,13 @@ export async function gqlFetch<
   tags?: string[];
 }): Promise<{ status: number; body: Result } | never> {
   try {
-    const result = await fetch(API_URL, {
+    console.log("Fetching API URL: ", API_URL);
+    const result = await fetch("https://asktask-api.stagelab.co.uk/graphql", {
       method: "POST",
       headers: {
-        "Content-Type": "application/json",
+        accept: "*/*",
+        "content-type": "application/json",
+        "access-control-allow-methods": "GET, POST",
         ...headers,
       },
       body: JSON.stringify({
@@ -32,7 +31,7 @@ export async function gqlFetch<
       cache,
       ...(tags && { next: { tags } }),
     });
-
+    console.log(await result.clone().text());
     const body = await result.json();
 
     if (body.errors) {
@@ -44,6 +43,7 @@ export async function gqlFetch<
       body: body.data,
     };
   } catch (e) {
+    console.log("Error: ", e);
     throw {
       error: e,
       query,
