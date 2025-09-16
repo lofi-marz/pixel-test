@@ -1,3 +1,4 @@
+"use server";
 import { loginFormSchema, verifyFormSchema } from "../schemas";
 import { getFragmentData } from "@/gql";
 import { userFragment } from "@/features/tasks/graphql/fragments/user";
@@ -6,11 +7,12 @@ import {
   verifyUserMutation,
 } from "@/features/tasks/graphql/mutations/user";
 import { gqlFetch, isGraphQLError } from "@/features/graphql/api";
-import { ActionResult, Payload } from "@/types";
+import { ActionResult, Payload, Result } from "@/types";
 import { LoginMutation, VerifyCodeMutation } from "@/gql/graphql";
+import { redirect } from "next/navigation";
 
 export async function verifyAction(
-  prevState: Payload<LoginMutation>,
+  prevState: Result<Payload<VerifyCodeMutation>> | null,
   formData: FormData,
 ): ActionResult<VerifyCodeMutation> {
   try {
@@ -26,10 +28,9 @@ export async function verifyAction(
       query: verifyUserMutation,
       variables: { email, code },
     });
-    if (res.body?.verifyCode?.success) {
-      return { success: true, data: res.body?.verifyCode };
+    if (!res.body?.verifyCode?.success) {
+      throw new Error("Failed to validate OTP");
     }
-    throw new Error("Invalid credentials");
   } catch (error) {
     console.log("Server Error:", error);
     if (isGraphQLError(error)) {
@@ -37,4 +38,5 @@ export async function verifyAction(
     }
     return { success: false, error: "Something went wrong" };
   }
+  redirect("/");
 }

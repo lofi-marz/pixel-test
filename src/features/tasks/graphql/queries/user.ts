@@ -7,3 +7,13 @@ export const checkEmailExistsQuery = graphql(`
     }
   }
 `);
+
+export const getCurrentUserQuery = graphql(`
+  query CurrentUser {
+    currentUser {
+      user {
+        ...User
+      }
+    }
+  }
+`);

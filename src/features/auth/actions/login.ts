@@ -1,15 +1,17 @@
+"use server";
 import { loginFormSchema } from "../schemas";
 import { getFragmentData } from "@/gql";
 import { userFragment } from "@/features/tasks/graphql/fragments/user";
 import { loginUserMutation } from "@/features/tasks/graphql/mutations/user";
 import { gqlFetch, isGraphQLError } from "@/features/graphql/api";
-import { Payload } from "@/types";
+import { ActionResult, AsyncResult, Payload, Result } from "@/types";
 import { LoginMutation } from "@/gql/graphql";
+import { cookies } from "next/headers";
 
 export async function loginAction(
-  prevState: Payload<LoginMutation>,
+  prevState: Result | null,
   formData: FormData,
-) {
+): AsyncResult {
   try {
     const parseResult = loginFormSchema.safeParse({
       email: formData.get("email"),
@@ -28,7 +30,10 @@ export async function loginAction(
       ? getFragmentData(userFragment, userFragmentData)
       : null;
     if (user) {
-      return { success: true, user };
+      const token = user.token;
+      if (!token) throw new Error("No token returned");
+      (await cookies()).set("accessToken", token);
+      return { success: true };
     }
     throw new Error("Invalid credentials");
   } catch (error) {

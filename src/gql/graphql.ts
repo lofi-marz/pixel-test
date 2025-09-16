@@ -4871,7 +4871,9 @@ export type CurrentAdminUser = {
   user?: Maybe<AdminUser>;
 };
 
-export type UserFragment = { __typename?: 'User', _id: any, email: string, first_name: string, last_name: string } & { ' $fragmentName'?: 'UserFragment' };
+export type TaskFragment = { __typename?: 'Task', title: string, is_active?: boolean | null, is_suspended?: boolean | null, xxx?: boolean | null, reminders?: any | null, suspended_reason?: string | null, type?: EnumTaskType | null, visible_from?: any | null, start_date?: any | null, end_date?: any | null, distance?: any | null, is_remote?: boolean | null, images?: any | null, status?: EnumTaskStatus | null, payment_terms_accepted?: Array<EnumTaskPayment_Terms_Accepted | null> | null, description?: string | null, number_of_offers?: number | null, number_of_likes?: number | null, accepted_offer_id?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, time_left?: string | null, human_friendly_end_date?: string | null, categories?: Array<{ __typename?: 'TaskCategories', title?: string | null, _id?: any | null, category?: { __typename?: 'TaskCategory', title: string, colour?: string | null, icon?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, task_types: Array<{ __typename?: 'TaskType', title: string, synonyms?: Array<string | null> | null, _id: any, updatedAt?: any | null, createdAt?: any | null }>, parent?: { __typename?: 'TaskCategory', title: string, colour?: string | null, icon?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null } | null, ancestors?: Array<{ __typename?: 'TaskCategoryAncestors', _id?: any | null, title?: string | null } | null> | null, children?: Array<{ __typename?: 'TaskCategory', title: string, colour?: string | null, icon?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null } | null> | null } | null } | null> | null, user_id?: { __typename?: 'User', first_name: string, last_name: string, pushKey?: string | null, email: string, is_profile_complete?: boolean | null, is_email_verified?: boolean | null, profile_picture?: any | null, goal?: string | null, tasker_review_count?: number | null, tasker_review_average?: number | null, asker_review_count?: number | null, asker_review_average?: number | null, profile_description?: string | null, dob?: any | null, saved_task_messages?: Array<string | null> | null, liked_tasks?: Array<any | null> | null, roles?: Array<any | null> | null, token?: string | null, username: string, gender?: string | null, tokenExpiry?: any | null, reset_token?: string | null, has_password?: boolean | null, is_admin?: boolean | null, phone?: string | null, is_active?: boolean | null, notification_preferences?: any | null, notifications_sent?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, number_of_asker_tasks?: number | null, number_of_tasker_tasks?: number | null, addressInput?: { __typename?: 'UserAddressInput', place_id?: string | null, term?: string | null, town?: string | null } | null, location?: { __typename?: 'UserLocation', type?: string | null, coordinates?: Array<any | null> | null } | null, saved_locations?: Array<{ __typename?: 'UserSaved_locations', lat?: number | null, lng?: number | null, place_id?: string | null, text?: string | null, _id?: any | null } | null> | null, skills: Array<{ __typename?: 'Skill', title: string, _id: any, updatedAt?: any | null, createdAt?: any | null }>, permission_role: Array<{ __typename?: 'PermissionRole', title: string, _id: any, updatedAt?: any | null, createdAt?: any | null, permissions: Array<{ __typename?: 'Permission', title: string, description?: string | null, code: string, _id: any, updatedAt?: any | null, createdAt?: any | null }> }>, reviewScores?: { __typename?: 'UserReviewScores', asker?: { __typename?: 'UserReviewScoresAsker', total?: string | null, average?: string | null } | null, tasker?: { __typename?: 'UserReviewScoresTasker', total?: string | null, average?: string | null } | null, overall?: { __typename?: 'UserReviewScoresOverall', total?: string | null, average?: string | null } | null } | null, privacySettings?: { __typename?: 'UserPrivacySettings', access_info?: boolean | null, personalised_ads?: boolean | null, use_geolocation?: boolean | null, link_devices?: boolean | null, manage_cookies?: boolean | null, _id?: any | null } | null } | null, location?: { __typename?: 'TaskLocation', type?: string | null, coordinates?: Array<any | null> | null, term?: string | null, place_id?: string | null } | null, addressInput?: { __typename?: 'TaskAddressInput', place_id?: string | null, term?: string | null, town?: string | null } | null, duration?: { __typename?: 'TaskDuration', value?: number | null, unit?: EnumTaskDurationUnit | null } | null, latestOffers?: Array<{ __typename?: 'LatestTaskOffers', _id?: string | null, offers?: Array<{ __typename?: 'TaskOffer', payment_method?: EnumTaskOfferPayment_Method | null, task?: any | null, why_me?: string | null, save_why_me?: boolean | null, is_anonymous?: boolean | null, description?: string | null, images?: any | null, value?: string | null, value_type?: string | null, is_accepted?: boolean | null, is_withdrawn?: boolean | null, withdrawal_reason?: string | null, is_rejected?: boolean | null, exchange_method?: string | null, swap_summary?: string | null, swap_task_id?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, user?: { __typename?: 'User', first_name: string, last_name: string, pushKey?: string | null, email: string, is_profile_complete?: boolean | null, is_email_verified?: boolean | null, profile_picture?: any | null, goal?: string | null, tasker_review_count?: number | null, tasker_review_average?: number | null, asker_review_count?: number | null, asker_review_average?: number | null, profile_description?: string | null, dob?: any | null, saved_task_messages?: Array<string | null> | null, liked_tasks?: Array<any | null> | null, roles?: Array<any | null> | null, token?: string | null, username: string, gender?: string | null, tokenExpiry?: any | null, reset_token?: string | null, has_password?: boolean | null, is_admin?: boolean | null, phone?: string | null, is_active?: boolean | null, notification_preferences?: any | null, notifications_sent?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, number_of_asker_tasks?: number | null, number_of_tasker_tasks?: number | null } | null } | null> | null } | null> | null, reports?: Array<{ __typename?: 'TaskReport', user?: any | null, task?: any | null, message?: string | null, type?: EnumTaskReportType | null, _id: any, updatedAt?: any | null, createdAt?: any | null } | null> | null } & { ' $fragmentName'?: 'TaskFragment' };
+
+export type UserFragment = { __typename?: 'User', _id: any, email: string, first_name: string, last_name: string, token?: string | null } & { ' $fragmentName'?: 'UserFragment' };
 
 export type PermissionFragmentFragment = { __typename?: 'Permission', _id: any, code: string, createdAt?: any | null, description?: string | null, title: string, updatedAt?: any | null } & { ' $fragmentName'?: 'PermissionFragmentFragment' };
 
@@ -4900,7 +4902,10 @@ export type TaskListQueryVariables = Exact<{
 }>;
 
 
-export type TaskListQuery = { __typename?: 'Query', taskList: Array<{ __typename?: 'Task', title: string, is_active?: boolean | null, is_suspended?: boolean | null, xxx?: boolean | null, reminders?: any | null, suspended_reason?: string | null, type?: EnumTaskType | null, visible_from?: any | null, start_date?: any | null, end_date?: any | null, distance?: any | null, is_remote?: boolean | null, images?: any | null, status?: EnumTaskStatus | null, payment_terms_accepted?: Array<EnumTaskPayment_Terms_Accepted | null> | null, description?: string | null, number_of_offers?: number | null, number_of_likes?: number | null, accepted_offer_id?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, time_left?: string | null, human_friendly_end_date?: string | null, categories?: Array<{ __typename?: 'TaskCategories', title?: string | null, _id?: any | null, category?: { __typename?: 'TaskCategory', title: string, colour?: string | null, icon?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, task_types: Array<{ __typename?: 'TaskType', title: string, synonyms?: Array<string | null> | null, _id: any, updatedAt?: any | null, createdAt?: any | null }>, parent?: { __typename?: 'TaskCategory', title: string, colour?: string | null, icon?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null } | null, ancestors?: Array<{ __typename?: 'TaskCategoryAncestors', _id?: any | null, title?: string | null } | null> | null, children?: Array<{ __typename?: 'TaskCategory', title: string, colour?: string | null, icon?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null } | null> | null } | null } | null> | null, user_id?: { __typename?: 'User', first_name: string, last_name: string, pushKey?: string | null, email: string, is_profile_complete?: boolean | null, is_email_verified?: boolean | null, profile_picture?: any | null, goal?: string | null, tasker_review_count?: number | null, tasker_review_average?: number | null, asker_review_count?: number | null, asker_review_average?: number | null, profile_description?: string | null, dob?: any | null, saved_task_messages?: Array<string | null> | null, liked_tasks?: Array<any | null> | null, roles?: Array<any | null> | null, token?: string | null, username: string, gender?: string | null, tokenExpiry?: any | null, reset_token?: string | null, has_password?: boolean | null, is_admin?: boolean | null, phone?: string | null, is_active?: boolean | null, notification_preferences?: any | null, notifications_sent?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, number_of_asker_tasks?: number | null, number_of_tasker_tasks?: number | null, addressInput?: { __typename?: 'UserAddressInput', place_id?: string | null, term?: string | null, town?: string | null } | null, location?: { __typename?: 'UserLocation', type?: string | null, coordinates?: Array<any | null> | null } | null, saved_locations?: Array<{ __typename?: 'UserSaved_locations', lat?: number | null, lng?: number | null, place_id?: string | null, text?: string | null, _id?: any | null } | null> | null, skills: Array<{ __typename?: 'Skill', title: string, _id: any, updatedAt?: any | null, createdAt?: any | null }>, permission_role: Array<{ __typename?: 'PermissionRole', title: string, _id: any, updatedAt?: any | null, createdAt?: any | null, permissions: Array<{ __typename?: 'Permission', title: string, description?: string | null, code: string, _id: any, updatedAt?: any | null, createdAt?: any | null }> }>, reviewScores?: { __typename?: 'UserReviewScores', asker?: { __typename?: 'UserReviewScoresAsker', total?: string | null, average?: string | null } | null, tasker?: { __typename?: 'UserReviewScoresTasker', total?: string | null, average?: string | null } | null, overall?: { __typename?: 'UserReviewScoresOverall', total?: string | null, average?: string | null } | null } | null, privacySettings?: { __typename?: 'UserPrivacySettings', access_info?: boolean | null, personalised_ads?: boolean | null, use_geolocation?: boolean | null, link_devices?: boolean | null, manage_cookies?: boolean | null, _id?: any | null } | null } | null, location?: { __typename?: 'TaskLocation', type?: string | null, coordinates?: Array<any | null> | null, term?: string | null, place_id?: string | null } | null, addressInput?: { __typename?: 'TaskAddressInput', place_id?: string | null, term?: string | null, town?: string | null } | null, duration?: { __typename?: 'TaskDuration', value?: number | null, unit?: EnumTaskDurationUnit | null } | null, latestOffers?: Array<{ __typename?: 'LatestTaskOffers', _id?: string | null, offers?: Array<{ __typename?: 'TaskOffer', payment_method?: EnumTaskOfferPayment_Method | null, task?: any | null, why_me?: string | null, save_why_me?: boolean | null, is_anonymous?: boolean | null, description?: string | null, images?: any | null, value?: string | null, value_type?: string | null, is_accepted?: boolean | null, is_withdrawn?: boolean | null, withdrawal_reason?: string | null, is_rejected?: boolean | null, exchange_method?: string | null, swap_summary?: string | null, swap_task_id?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, user?: { __typename?: 'User', first_name: string, last_name: string, pushKey?: string | null, email: string, is_profile_complete?: boolean | null, is_email_verified?: boolean | null, profile_picture?: any | null, goal?: string | null, tasker_review_count?: number | null, tasker_review_average?: number | null, asker_review_count?: number | null, asker_review_average?: number | null, profile_description?: string | null, dob?: any | null, saved_task_messages?: Array<string | null> | null, liked_tasks?: Array<any | null> | null, roles?: Array<any | null> | null, token?: string | null, username: string, gender?: string | null, tokenExpiry?: any | null, reset_token?: string | null, has_password?: boolean | null, is_admin?: boolean | null, phone?: string | null, is_active?: boolean | null, notification_preferences?: any | null, notifications_sent?: any | null, _id: any, updatedAt?: any | null, createdAt?: any | null, number_of_asker_tasks?: number | null, number_of_tasker_tasks?: number | null } | null } | null> | null } | null> | null, reports?: Array<{ __typename?: 'TaskReport', user?: any | null, task?: any | null, message?: string | null, type?: EnumTaskReportType | null, _id: any, updatedAt?: any | null, createdAt?: any | null } | null> | null }> };
+export type TaskListQuery = { __typename?: 'Query', taskList: Array<(
+    { __typename?: 'Task' }
+    & { ' $fragmentRefs'?: { 'TaskFragment': TaskFragment } }
+  )> };
 
 export type CheckEmailExistsQueryVariables = Exact<{
   email?: InputMaybe<Scalars['String']['input']>;
@@ -4908,6 +4913,14 @@ export type CheckEmailExistsQueryVariables = Exact<{
 
 
 export type CheckEmailExistsQuery = { __typename?: 'Query', checkEmailExists?: { __typename?: 'User', _id: any } | null };
+
+export type CurrentUserQueryVariables = Exact<{ [key: string]: never; }>;
+
+
+export type CurrentUserQuery = { __typename?: 'Query', currentUser?: { __typename?: 'CurrentUser', user?: (
+      { __typename?: 'User' }
+      & { ' $fragmentRefs'?: { 'UserFragment': UserFragment } }
+    ) | null } | null };
 
 export class TypedDocumentString<TResult, TVariables>
   extends String
@@ -4927,12 +4940,256 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
+export const TaskFragmentDoc = new TypedDocumentString(`
+    fragment Task on Task {
+  title
+  is_active
+  is_suspended
+  xxx
+  reminders
+  suspended_reason
+  type
+  categories {
+    title
+    _id
+    category {
+      title
+      colour
+      icon
+      task_types {
+        title
+        synonyms
+        _id
+        updatedAt
+        createdAt
+      }
+      parent {
+        title
+        colour
+        icon
+        _id
+        updatedAt
+        createdAt
+      }
+      ancestors {
+        _id
+        title
+      }
+      _id
+      updatedAt
+      createdAt
+      children {
+        title
+        colour
+        icon
+        _id
+        updatedAt
+        createdAt
+      }
+    }
+  }
+  user_id {
+    first_name
+    last_name
+    pushKey
+    email
+    is_profile_complete
+    is_email_verified
+    profile_picture
+    goal
+    tasker_review_count
+    tasker_review_average
+    asker_review_count
+    asker_review_average
+    profile_description
+    dob
+    addressInput {
+      place_id
+      term
+      town
+    }
+    location {
+      type
+      coordinates
+    }
+    saved_locations {
+      lat
+      lng
+      place_id
+      text
+      _id
+    }
+    saved_task_messages
+    liked_tasks
+    skills {
+      title
+      _id
+      updatedAt
+      createdAt
+    }
+    roles
+    token
+    username
+    gender
+    tokenExpiry
+    reset_token
+    has_password
+    permission_role {
+      title
+      permissions {
+        title
+        description
+        code
+        _id
+        updatedAt
+        createdAt
+      }
+      _id
+      updatedAt
+      createdAt
+    }
+    is_admin
+    phone
+    is_active
+    notification_preferences
+    notifications_sent
+    reviewScores {
+      asker {
+        total
+        average
+      }
+      tasker {
+        total
+        average
+      }
+      overall {
+        total
+        average
+      }
+    }
+    privacySettings {
+      access_info
+      personalised_ads
+      use_geolocation
+      link_devices
+      manage_cookies
+      _id
+    }
+    _id
+    updatedAt
+    createdAt
+    number_of_asker_tasks
+    number_of_tasker_tasks
+  }
+  visible_from
+  start_date
+  end_date
+  distance
+  location {
+    type
+    coordinates
+    term
+    place_id
+  }
+  addressInput {
+    place_id
+    term
+    town
+  }
+  duration {
+    value
+    unit
+  }
+  is_remote
+  images
+  status
+  payment_terms_accepted
+  description
+  number_of_offers
+  number_of_likes
+  accepted_offer_id
+  _id
+  updatedAt
+  createdAt
+  latestOffers {
+    _id
+    offers {
+      payment_method
+      user {
+        first_name
+        last_name
+        pushKey
+        email
+        is_profile_complete
+        is_email_verified
+        profile_picture
+        goal
+        tasker_review_count
+        tasker_review_average
+        asker_review_count
+        asker_review_average
+        profile_description
+        dob
+        saved_task_messages
+        liked_tasks
+        roles
+        token
+        username
+        gender
+        tokenExpiry
+        reset_token
+        has_password
+        is_admin
+        phone
+        is_active
+        notification_preferences
+        notifications_sent
+        _id
+        updatedAt
+        createdAt
+        number_of_asker_tasks
+        number_of_tasker_tasks
+      }
+      task
+      why_me
+      save_why_me
+      is_anonymous
+      description
+      images
+      value
+      value_type
+      is_accepted
+      is_withdrawn
+      withdrawal_reason
+      is_rejected
+      exchange_method
+      swap_summary
+      swap_task_id
+      _id
+      updatedAt
+      createdAt
+    }
+  }
+  reports {
+    user
+    task
+    message
+    type
+    _id
+    updatedAt
+    createdAt
+  }
+  time_left
+  human_friendly_end_date
+}
+    `, {"fragmentName":"Task"}) as unknown as TypedDocumentString<TaskFragment, unknown>;
 export const UserFragmentDoc = new TypedDocumentString(`
     fragment User on User {
   _id
   email
   first_name
   last_name
+  token
 }
     `, {"fragmentName":"User"}) as unknown as TypedDocumentString<UserFragment, unknown>;
 export const PermissionFragmentFragmentDoc = new TypedDocumentString(`
@@ -4959,6 +5216,7 @@ export const LoginDocument = new TypedDocumentString(`
   email
   first_name
   last_name
+  token
 }`) as unknown as TypedDocumentString<LoginMutation, LoginMutationVariables>;
 export const VerifyCodeDocument = new TypedDocumentString(`
     mutation VerifyCode($code: String, $email: String) {
@@ -4971,248 +5229,250 @@ export const VerifyCodeDocument = new TypedDocumentString(`
 export const TaskListDocument = new TypedDocumentString(`
     query TaskList($skip: Int, $limit: Int) {
   taskList(skip: $skip, limit: $limit) {
+    ...Task
+  }
+}
+    fragment Task on Task {
+  title
+  is_active
+  is_suspended
+  xxx
+  reminders
+  suspended_reason
+  type
+  categories {
     title
-    is_active
-    is_suspended
-    xxx
-    reminders
-    suspended_reason
-    type
-    categories {
+    _id
+    category {
       title
-      _id
-      category {
+      colour
+      icon
+      task_types {
+        title
+        synonyms
+        _id
+        updatedAt
+        createdAt
+      }
+      parent {
         title
         colour
         icon
-        task_types {
-          title
-          synonyms
-          _id
-          updatedAt
-          createdAt
-        }
-        parent {
-          title
-          colour
-          icon
-          _id
-          updatedAt
-          createdAt
-        }
-        ancestors {
-          _id
-          title
-        }
         _id
         updatedAt
         createdAt
-        children {
-          title
-          colour
-          icon
-          _id
-          updatedAt
-          createdAt
-        }
       }
-    }
-    user_id {
-      first_name
-      last_name
-      pushKey
-      email
-      is_profile_complete
-      is_email_verified
-      profile_picture
-      goal
-      tasker_review_count
-      tasker_review_average
-      asker_review_count
-      asker_review_average
-      profile_description
-      dob
-      addressInput {
-        place_id
-        term
-        town
-      }
-      location {
-        type
-        coordinates
-      }
-      saved_locations {
-        lat
-        lng
-        place_id
-        text
+      ancestors {
         _id
-      }
-      saved_task_messages
-      liked_tasks
-      skills {
         title
-        _id
-        updatedAt
-        createdAt
-      }
-      roles
-      token
-      username
-      gender
-      tokenExpiry
-      reset_token
-      has_password
-      permission_role {
-        title
-        permissions {
-          title
-          description
-          code
-          _id
-          updatedAt
-          createdAt
-        }
-        _id
-        updatedAt
-        createdAt
-      }
-      is_admin
-      phone
-      is_active
-      notification_preferences
-      notifications_sent
-      reviewScores {
-        asker {
-          total
-          average
-        }
-        tasker {
-          total
-          average
-        }
-        overall {
-          total
-          average
-        }
-      }
-      privacySettings {
-        access_info
-        personalised_ads
-        use_geolocation
-        link_devices
-        manage_cookies
-        _id
       }
       _id
       updatedAt
       createdAt
-      number_of_asker_tasks
-      number_of_tasker_tasks
+      children {
+        title
+        colour
+        icon
+        _id
+        updatedAt
+        createdAt
+      }
     }
-    visible_from
-    start_date
-    end_date
-    distance
-    location {
-      type
-      coordinates
-      term
-      place_id
-    }
+  }
+  user_id {
+    first_name
+    last_name
+    pushKey
+    email
+    is_profile_complete
+    is_email_verified
+    profile_picture
+    goal
+    tasker_review_count
+    tasker_review_average
+    asker_review_count
+    asker_review_average
+    profile_description
+    dob
     addressInput {
       place_id
       term
       town
     }
-    duration {
-      value
-      unit
-    }
-    is_remote
-    images
-    status
-    payment_terms_accepted
-    description
-    number_of_offers
-    number_of_likes
-    accepted_offer_id
-    _id
-    updatedAt
-    createdAt
-    latestOffers {
-      _id
-      offers {
-        payment_method
-        user {
-          first_name
-          last_name
-          pushKey
-          email
-          is_profile_complete
-          is_email_verified
-          profile_picture
-          goal
-          tasker_review_count
-          tasker_review_average
-          asker_review_count
-          asker_review_average
-          profile_description
-          dob
-          saved_task_messages
-          liked_tasks
-          roles
-          token
-          username
-          gender
-          tokenExpiry
-          reset_token
-          has_password
-          is_admin
-          phone
-          is_active
-          notification_preferences
-          notifications_sent
-          _id
-          updatedAt
-          createdAt
-          number_of_asker_tasks
-          number_of_tasker_tasks
-        }
-        task
-        why_me
-        save_why_me
-        is_anonymous
-        description
-        images
-        value
-        value_type
-        is_accepted
-        is_withdrawn
-        withdrawal_reason
-        is_rejected
-        exchange_method
-        swap_summary
-        swap_task_id
-        _id
-        updatedAt
-        createdAt
-      }
-    }
-    reports {
-      user
-      task
-      message
+    location {
       type
+      coordinates
+    }
+    saved_locations {
+      lat
+      lng
+      place_id
+      text
+      _id
+    }
+    saved_task_messages
+    liked_tasks
+    skills {
+      title
       _id
       updatedAt
       createdAt
     }
-    time_left
-    human_friendly_end_date
+    roles
+    token
+    username
+    gender
+    tokenExpiry
+    reset_token
+    has_password
+    permission_role {
+      title
+      permissions {
+        title
+        description
+        code
+        _id
+        updatedAt
+        createdAt
+      }
+      _id
+      updatedAt
+      createdAt
+    }
+    is_admin
+    phone
+    is_active
+    notification_preferences
+    notifications_sent
+    reviewScores {
+      asker {
+        total
+        average
+      }
+      tasker {
+        total
+        average
+      }
+      overall {
+        total
+        average
+      }
+    }
+    privacySettings {
+      access_info
+      personalised_ads
+      use_geolocation
+      link_devices
+      manage_cookies
+      _id
+    }
+    _id
+    updatedAt
+    createdAt
+    number_of_asker_tasks
+    number_of_tasker_tasks
   }
-}
-    `) as unknown as TypedDocumentString<TaskListQuery, TaskListQueryVariables>;
+  visible_from
+  start_date
+  end_date
+  distance
+  location {
+    type
+    coordinates
+    term
+    place_id
+  }
+  addressInput {
+    place_id
+    term
+    town
+  }
+  duration {
+    value
+    unit
+  }
+  is_remote
+  images
+  status
+  payment_terms_accepted
+  description
+  number_of_offers
+  number_of_likes
+  accepted_offer_id
+  _id
+  updatedAt
+  createdAt
+  latestOffers {
+    _id
+    offers {
+      payment_method
+      user {
+        first_name
+        last_name
+        pushKey
+        email
+        is_profile_complete
+        is_email_verified
+        profile_picture
+        goal
+        tasker_review_count
+        tasker_review_average
+        asker_review_count
+        asker_review_average
+        profile_description
+        dob
+        saved_task_messages
+        liked_tasks
+        roles
+        token
+        username
+        gender
+        tokenExpiry
+        reset_token
+        has_password
+        is_admin
+        phone
+        is_active
+        notification_preferences
+        notifications_sent
+        _id
+        updatedAt
+        createdAt
+        number_of_asker_tasks
+        number_of_tasker_tasks
+      }
+      task
+      why_me
+      save_why_me
+      is_anonymous
+      description
+      images
+      value
+      value_type
+      is_accepted
+      is_withdrawn
+      withdrawal_reason
+      is_rejected
+      exchange_method
+      swap_summary
+      swap_task_id
+      _id
+      updatedAt
+      createdAt
+    }
+  }
+  reports {
+    user
+    task
+    message
+    type
+    _id
+    updatedAt
+    createdAt
+  }
+  time_left
+  human_friendly_end_date
+}`) as unknown as TypedDocumentString<TaskListQuery, TaskListQueryVariables>;
 export const CheckEmailExistsDocument = new TypedDocumentString(`
     query CheckEmailExists($email: String) {
   checkEmailExists(email: $email) {
@@ -5220,3 +5480,18 @@ export const CheckEmailExistsDocument = new TypedDocumentString(`
   }
 }
     `) as unknown as TypedDocumentString<CheckEmailExistsQuery, CheckEmailExistsQueryVariables>;
+export const CurrentUserDocument = new TypedDocumentString(`
+    query CurrentUser {
+  currentUser {
+    user {
+      ...User
+    }
+  }
+}
+    fragment User on User {
+  _id
+  email
+  first_name
+  last_name
+  token
+}`) as unknown as TypedDocumentString<CurrentUserQuery, CurrentUserQueryVariables>;

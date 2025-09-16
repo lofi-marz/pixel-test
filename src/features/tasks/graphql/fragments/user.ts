@@ -6,6 +6,7 @@ export const userFragment = graphql(`
     email
     first_name
     last_name
+    token
   }
 `);
 

@@ -1,3 +1,4 @@
+import { Payload, Result } from "@/types";
 import { objectToFormData } from "@/utils/forms";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -10,12 +11,13 @@ import {
 import { useForm } from "react-hook-form";
 import z, { ZodRawShape, ZodObject } from "zod/v3";
 
-export function useActionForm<T, U extends ZodRawShape>({
+export function useActionForm<T extends Result | null, U extends ZodRawShape>({
   action,
   schema,
   defaultValues,
+  
 }: {
-  action: (state: T, payload: FormData) => Promise<any>;
+  action: (prevState: T | null, formData: FormData) => Promise<T | null>;
   schema: ZodObject<U>;
   defaultValues: Required<
     NonNullable<Parameters<typeof useForm<z.infer<typeof schema>>>[0]>

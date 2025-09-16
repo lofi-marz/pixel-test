@@ -18,3 +18,8 @@ export const verifyFormSchema = z.object({
     .min(6, "OTP must be at least 6 characters")
     .max(6, "OTP must be at most 6 characters"),
 });
+
+export const accessTokenSchema = z.object({
+  accessToken: z.string(),
+  expiresAt: z.string().nullable(),
+});

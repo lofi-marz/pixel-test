@@ -35,11 +35,12 @@ import {
 } from "@/components/ui/input-otp";
 
 export function VerifyForm() {
-  const { form, formAction, pending, handleSubmit } = useActionForm({
+  const { form, formAction, pending, handleSubmit, } = useActionForm({
     action: verifyAction,
     schema: verifyFormSchema,
     defaultValues: { email: "", code: "" },
   });
+
   return (
     <Form {...form}>
       <form
