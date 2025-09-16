@@ -9,7 +9,7 @@ export function TasksDisplay({ tasks }: { tasks: Task[] }) {
     tasks,
     (task) => task.status ?? ("UNKNOWN" as const)
   );
-  const columns = Object.entries(groupedTasks);
+
   const allColumnNames = [
     "UNKNOWN",
     "COMPLETED",

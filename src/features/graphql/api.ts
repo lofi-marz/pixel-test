@@ -1,6 +1,16 @@
 import { TypedDocumentString } from "@/gql/graphql";
 import { API_URL } from "./consts";
+import z from "zod/v3";
 
+const graphQLErrorSchema = z.object({
+  message: z.string(),
+  extensions: z.object({ code: z.string() }),
+});
+type GraphQLError = z.infer<typeof graphQLErrorSchema>;
+export function isGraphQLError(error: unknown): error is GraphQLError {
+  const res = graphQLErrorSchema.safeParse(error);
+  return res.success;
+}
 export async function gqlFetch<Result, Variables>({
   cache = "force-cache",
   headers,
@@ -15,7 +25,6 @@ export async function gqlFetch<Result, Variables>({
   tags?: string[];
 }): Promise<{ status: number; body: Result } | never> {
   try {
-    console.log("Fetching API URL: ", API_URL);
     const result = await fetch("https://asktask-api.stagelab.co.uk/graphql", {
       method: "POST",
       headers: {
@@ -31,9 +40,9 @@ export async function gqlFetch<Result, Variables>({
       cache,
       ...(tags && { next: { tags } }),
     });
-    console.log(await result.clone().text());
-    const body = await result.json();
 
+    const body = await result.json();
+    console.log("Body:", body);
     if (body.errors) {
       throw body.errors[0];
     }
@@ -43,10 +52,7 @@ export async function gqlFetch<Result, Variables>({
       body: body.data,
     };
   } catch (e) {
-    console.log("Error: ", e);
-    throw {
-      error: e,
-      query,
-    };
+    console.error("GraphQL Fetch error:", e);
+    throw e;
   }
 }

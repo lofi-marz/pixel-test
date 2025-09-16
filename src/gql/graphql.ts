@@ -4871,6 +4871,29 @@ export type CurrentAdminUser = {
   user?: Maybe<AdminUser>;
 };
 
+export type UserFragment = { __typename?: 'User', _id: any, email: string, first_name: string, last_name: string } & { ' $fragmentName'?: 'UserFragment' };
+
+export type PermissionFragmentFragment = { __typename?: 'Permission', _id: any, code: string, createdAt?: any | null, description?: string | null, title: string, updatedAt?: any | null } & { ' $fragmentName'?: 'PermissionFragmentFragment' };
+
+export type LoginMutationVariables = Exact<{
+  email: Scalars['String']['input'];
+  password: Scalars['String']['input'];
+}>;
+
+
+export type LoginMutation = { __typename?: 'Mutation', login?: { __typename?: 'CurrentUser', unReadMessages?: number | null, user?: (
+      { __typename?: 'User' }
+      & { ' $fragmentRefs'?: { 'UserFragment': UserFragment } }
+    ) | null } | null };
+
+export type VerifyCodeMutationVariables = Exact<{
+  code?: InputMaybe<Scalars['String']['input']>;
+  email?: InputMaybe<Scalars['String']['input']>;
+}>;
+
+
+export type VerifyCodeMutation = { __typename?: 'Mutation', verifyCode?: { __typename?: 'CodeResponse', code?: string | null, success?: boolean | null } | null };
+
 export type TaskListQueryVariables = Exact<{
   skip?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
@@ -4904,7 +4927,47 @@ export class TypedDocumentString<TResult, TVariables>
     return this.value;
   }
 }
-
+export const UserFragmentDoc = new TypedDocumentString(`
+    fragment User on User {
+  _id
+  email
+  first_name
+  last_name
+}
+    `, {"fragmentName":"User"}) as unknown as TypedDocumentString<UserFragment, unknown>;
+export const PermissionFragmentFragmentDoc = new TypedDocumentString(`
+    fragment PermissionFragment on Permission {
+  _id
+  code
+  createdAt
+  description
+  title
+  updatedAt
+}
+    `, {"fragmentName":"PermissionFragment"}) as unknown as TypedDocumentString<PermissionFragmentFragment, unknown>;
+export const LoginDocument = new TypedDocumentString(`
+    mutation Login($email: String!, $password: String!) {
+  login(email: $email, password: $password) {
+    unReadMessages
+    user {
+      ...User
+    }
+  }
+}
+    fragment User on User {
+  _id
+  email
+  first_name
+  last_name
+}`) as unknown as TypedDocumentString<LoginMutation, LoginMutationVariables>;
+export const VerifyCodeDocument = new TypedDocumentString(`
+    mutation VerifyCode($code: String, $email: String) {
+  verifyCode(code: $code, email: $email) {
+    code
+    success
+  }
+}
+    `) as unknown as TypedDocumentString<VerifyCodeMutation, VerifyCodeMutationVariables>;
 export const TaskListDocument = new TypedDocumentString(`
     query TaskList($skip: Int, $limit: Int) {
   taskList(skip: $skip, limit: $limit) {
