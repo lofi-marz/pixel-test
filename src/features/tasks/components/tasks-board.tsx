@@ -8,6 +8,9 @@ import { TASKS_STATUSES } from "../consts";
 import { Button } from "@/components/ui/button";
 import { useState } from "react";
 
+/**
+ * Displays a board of tasks grouped by their status, with the ability to sort the status columns.
+ */
 export function TasksBoard({ tasks }: { tasks: Task[] }) {
   const [sortDirection, setSortDirection] = useState<"asc" | "desc">("asc");
   const groupedTasks = groupBy(
@@ -30,14 +33,16 @@ export function TasksBoard({ tasks }: { tasks: Task[] }) {
       >
         Sort Status {sortDirection === "asc" ? "Descending" : "Ascending"}
       </Button>
-      <div className="grid min-h-96 grid-cols-4">
+      <div className="flex min-h-96 grid-cols-4 flex-col lg:grid">
         {allColumns.map(([status, tasks]) => (
-          <div key={status} className="p-4">
+          <div key={status} className="flex flex-col gap-4 p-4">
             <h2>{taskStatusToLabel(status)}</h2>
             <TaskList key={status}>
-              {tasks.map((t) => (
-                <TaskListItem key={t.id} task={t} />
-              ))}
+              {tasks.length === 0 ? (
+                <div>No tasks</div>
+              ) : (
+                tasks.map((t) => <TaskListItem key={t.id} task={t} />)
+              )}
             </TaskList>
           </div>
         ))}

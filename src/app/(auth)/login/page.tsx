@@ -3,7 +3,7 @@ import { SignInForm } from "@/features/auth/components/sign-in-form";
 
 export default function LoginPage() {
   return (
-    <Card className="w-full max-w-md">
+    <Card className="w-96">
       <CardHeader>Sign In</CardHeader>
       <CardContent>
         <SignInForm />

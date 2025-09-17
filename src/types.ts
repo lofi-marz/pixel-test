@@ -1,5 +1,3 @@
-import { LoginMutation } from "./gql/graphql";
-
 type Success<T = undefined> = T extends undefined
   ? { success: true }
   : { success: true; data: T };

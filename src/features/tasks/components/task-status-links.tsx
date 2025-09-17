@@ -6,7 +6,7 @@ import Link from "next/link";
 
 export function TaskStatusLinks({ statusSlug }: { statusSlug?: string }) {
   return (
-    <div className="flex flex-row gap-4">
+    <div className="flex flex-row flex-wrap gap-4">
       <Button asChild variant={statusSlug ? "outline" : "default"}>
         <Link href={`/tasks`}>All Tasks</Link>
       </Button>

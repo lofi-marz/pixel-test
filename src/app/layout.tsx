@@ -33,7 +33,7 @@ export default function RootLayout({
       >
         <Providers>
           <Nav />
-          <main className="flex w-full grow flex-col items-center px-24 font-sans">
+          <main className="flex w-full grow flex-col items-center px-6 font-sans lg:px-24">
             {children}
           </main>
           <Toaster />

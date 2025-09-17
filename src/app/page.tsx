@@ -13,7 +13,7 @@ import Link from "next/link";
 export default async function Home() {
   const user = await getCurrentUser();
   return (
-    <div className="flex h-[calc(100vh-48px)] w-full flex-col items-center justify-center">
+    <div className="flex h-[calc(100vh-80px)] w-full flex-col items-center justify-center py-12">
       <div className="-mt-40 grid gap-8">
         <Button size="lg">
           <Link href="/tasks">Public Tasks</Link>

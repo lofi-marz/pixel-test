@@ -14,9 +14,9 @@ export function TasksPageContent({
 }) {
   if (statusSlug)
     return (
-      <div className="flex w-full flex-col gap-8">
+      <div className="flex w-full flex-col gap-8 py-12">
         <TaskStatusLinks statusSlug={statusSlug} />
-        <div>
+        <div className="flex flex-row flex-wrap gap-4 p-4">
           <h2>{taskStatusToLabel(STATUS_SLUG_TASK_MAP[statusSlug])}</h2>
           <TaskList>
             {tasks.map((t) => (
@@ -27,7 +27,7 @@ export function TasksPageContent({
       </div>
     );
   return (
-    <div className="w-full">
+    <div className="flex w-full flex-col gap-8 py-12">
       <TaskStatusLinks statusSlug={statusSlug} />
       <TasksBoard tasks={tasks} />
     </div>

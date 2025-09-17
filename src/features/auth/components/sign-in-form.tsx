@@ -16,6 +16,9 @@ import { useActionForm } from "../hooks/use-action-form";
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
+import { Loader } from "lucide-react";
+
+//TODO: Task requirements just mentioned sign-in, but more would be needed, e.g. sign up, verify
 
 export function SignInForm() {
   const router = useRouter();
@@ -28,7 +31,7 @@ export function SignInForm() {
     if (success) {
       toast.success("Logged in successfully");
       form.reset();
-      router.push("/");
+      router.push("/tasks/admin");
     }
   }, [success]);
   return (
@@ -36,7 +39,7 @@ export function SignInForm() {
       <form
         action={formAction}
         onSubmit={handleSubmit}
-        className="flex flex-col gap-4"
+        className="flex w-full flex-col gap-4"
       >
         <FormField
           control={form.control}
@@ -66,7 +69,9 @@ export function SignInForm() {
             </FormItem>
           )}
         />
-        <Button type="submit">Submit</Button>
+        <Button type="submit">
+          {pending ? <Loader className="animate-spin" /> : "Submit"}
+        </Button>
         <div>{form.formState.errors?.root?.message}</div>
       </form>
     </Form>

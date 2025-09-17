@@ -14,7 +14,7 @@ import { useUpdateTaskUser } from "../hooks/use-update-task-user";
 import { Loader } from "lucide-react";
 
 export function TaskList({ children }: PropsWithChildren) {
-  return <ul className="flex flex-col gap-2">{children}</ul>;
+  return <ul className="flex flex-col gap-4">{children}</ul>;
 }
 
 function AssignTaskButton({
@@ -28,11 +28,15 @@ function AssignTaskButton({
   return (
     <form action={updateTaskUser}>
       <Button disabled={pending}>
-        {pending ? <Loader className="animate-spin" /> : "Add"}
+        {pending ? <Loader className="animate-spin" /> : "Claim"}
       </Button>
     </form>
   );
 }
+
+//TODO: There is a lot more data in the back-end about tasks, with more time I would add more details here
+//e.g. they could be organised by location, priority, due date, etc.
+
 export function TaskListItem({ task }: { task: Task }) {
   const user = useUser();
 
@@ -41,10 +45,12 @@ export function TaskListItem({ task }: { task: Task }) {
       <Card>
         <CardHeader>
           <CardTitle>{task.title}</CardTitle>
-          {user && <AssignTaskButton taskId={task.id} userId={user._id} />}
         </CardHeader>
         <CardContent>{task.description}</CardContent>
-        <CardFooter>{task.user && task.user.firstName}</CardFooter>
+        <CardFooter className="flex justify-between gap-8">
+          {task.user && <p>{task.user.firstName}</p>}
+          {user && <AssignTaskButton taskId={task.id} userId={user._id} />}
+        </CardFooter>
       </Card>
     </li>
   );

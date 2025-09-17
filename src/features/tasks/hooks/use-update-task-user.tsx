@@ -27,6 +27,6 @@ export function useUpdateTaskUser({
       toast.error(state?.error || "Failed to assign task");
     }
   }, [state]);
-  console.log("message", state);
+
   return { updateTaskUser, state, pending };
 }
