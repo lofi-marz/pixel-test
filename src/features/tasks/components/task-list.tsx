@@ -1,7 +1,13 @@
 "use client";
 import { PropsWithChildren } from "react";
 import { Task } from "../types";
-import { Card, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useUser } from "@/features/auth/providers/user";
 import { useUpdateTaskUser } from "../hooks/use-update-task-user";
@@ -37,6 +43,8 @@ export function TaskListItem({ task }: { task: Task }) {
           <CardTitle>{task.title}</CardTitle>
           {user && <AssignTaskButton taskId={task.id} userId={user._id} />}
         </CardHeader>
+        <CardContent>{task.description}</CardContent>
+        <CardFooter>{task.user && task.user.firstName}</CardFooter>
       </Card>
     </li>
   );

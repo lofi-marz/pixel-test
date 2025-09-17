@@ -6,6 +6,10 @@ export type Task = {
   title: string;
   description: string | null;
   status: EnumTaskStatus | null;
+  user?: {
+    id: string;
+    firstName: string;
+  };
 };
 
 export type TaskStatusSlug = (typeof TASK_STATUS_SLUGS)[number];

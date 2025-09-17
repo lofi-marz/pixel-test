@@ -7,7 +7,18 @@ import { taskFragment } from "./graphql/fragments/task";
 import { cookies } from "next/headers";
 import { getCurrentUser } from "../auth/api";
 import { TAGS } from "./consts";
-import { EnumTaskStatus } from "@/gql/graphql";
+import { EnumTaskStatus, TaskFragment } from "@/gql/graphql";
+
+function taskResponseToTask(task: TaskFragment): Task {
+  const user = task.user_id ? task.user_id : null;
+  return {
+    id: task._id,
+    title: task.title,
+    description: task.description ?? null,
+    status: task.status ?? null,
+    user: user ? { id: user._id, firstName: user.first_name } : undefined,
+  };
+}
 
 export async function getPublicTasks({
   offset = 0,
@@ -29,12 +40,7 @@ export async function getPublicTasks({
         success: true,
         data: res.taskList.map((t) => {
           const task = getFragmentData(taskFragment, t);
-          return {
-            id: task._id,
-            title: task.title,
-            description: task.description ?? null,
-            status: task.status ?? null,
-          };
+          return taskResponseToTask(task);
         }),
       };
     }
@@ -62,12 +68,7 @@ export async function getUserTasks(): Promise<Result<Task[]>> {
           .filter((t) => t !== null)
           .map((t) => {
             const task = getFragmentData(taskFragment, t);
-            return {
-              id: task._id,
-              title: task.title,
-              description: task.description ?? null,
-              status: task.status ?? null,
-            };
+            return taskResponseToTask(task);
           }),
       };
     }
