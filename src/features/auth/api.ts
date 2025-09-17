@@ -7,7 +7,7 @@ import { userFragment } from "../tasks/graphql/fragments/user";
 export async function getCurrentUser() {
   try {
     const token = (await cookies()).get("accessToken")?.value;
-    if (!token) throw new Error("No access token");
+    if (!token) return null;
     const res = await gqlFetch({
       query: getCurrentUserQuery,
       headers: { Authorization: token },

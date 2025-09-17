@@ -4905,6 +4905,7 @@ export type VerifyCodeMutationVariables = Exact<{
 export type VerifyCodeMutation = { __typename?: 'Mutation', verifyCode?: { __typename?: 'CodeResponse', code?: string | null, success?: boolean | null } | null };
 
 export type TaskListQueryVariables = Exact<{
+  filter?: InputMaybe<FilterFindManyTaskInput>;
   skip?: InputMaybe<Scalars['Int']['input']>;
   limit?: InputMaybe<Scalars['Int']['input']>;
 }>;
@@ -5254,8 +5255,8 @@ export const VerifyCodeDocument = new TypedDocumentString(`
 }
     `) as unknown as TypedDocumentString<VerifyCodeMutation, VerifyCodeMutationVariables>;
 export const TaskListDocument = new TypedDocumentString(`
-    query TaskList($skip: Int, $limit: Int) {
-  taskList(skip: $skip, limit: $limit) {
+    query TaskList($filter: FilterFindManyTaskInput, $skip: Int, $limit: Int) {
+  taskList(filter: $filter, skip: $skip, limit: $limit) {
     ...Task
   }
 }

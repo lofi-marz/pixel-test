@@ -7,14 +7,21 @@ import { taskFragment } from "./graphql/fragments/task";
 import { cookies } from "next/headers";
 import { getCurrentUser } from "../auth/api";
 import { TAGS } from "./consts";
+import { EnumTaskStatus } from "@/gql/graphql";
 
-export async function getPublicTasks(
-  { offset = 0, limit = 10 } = { offset: 0, limit: 10 },
-): Promise<Result<Task[]>> {
+export async function getPublicTasks({
+  offset = 0,
+  limit = 10,
+  status,
+}: {
+  offset?: number;
+  limit?: number;
+  status?: EnumTaskStatus | null;
+} = {}): Promise<Result<Task[]>> {
   try {
     const res = await gqlFetch({
       query: getPublicTasksQuery,
-      variables: { skip: offset, limit },
+      variables: { skip: offset, limit, filter: { status } },
       tags: [TAGS.tasks],
     }).then((res) => res.body);
     if (res?.taskList) {

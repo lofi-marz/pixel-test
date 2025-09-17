@@ -1,4 +1,5 @@
 import { EnumTaskStatus } from "@/gql/graphql";
+import { TASK_STATUS_SLUGS } from "./consts";
 
 export type Task = {
   id: string;
@@ -6,3 +7,5 @@ export type Task = {
   description: string | null;
   status: EnumTaskStatus | null;
 };
+
+export type TaskStatusSlug = (typeof TASK_STATUS_SLUGS)[number];
