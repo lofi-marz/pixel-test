@@ -71,6 +71,11 @@ Run with:
   npm run dev
   ```
 Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Demo credentials:
+```
+    othompsonedwards@gmail.com
+    test
+```
 
 
 This project uses GraphQL codegen, which can be ran with:
