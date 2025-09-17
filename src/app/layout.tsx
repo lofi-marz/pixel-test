@@ -4,6 +4,7 @@ import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Nav } from "@/components/nav";
 import { Toaster } from "@/components/ui/sonner";
+import { Providers } from "./providers";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,11 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={cn(geistSans.variable, geistMono.variable)}>
-        <Nav />
-        <main className="flex w-full flex-col items-center px-24 font-sans">
-          {children}
-        </main>
-        <Toaster />
+        <Providers>
+          <Nav />
+          <main className="flex w-full flex-col items-center px-24 font-sans">
+            {children}
+          </main>
+          <Toaster />
+        </Providers>
       </body>
     </html>
   );

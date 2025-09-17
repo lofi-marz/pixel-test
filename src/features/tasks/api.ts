@@ -6,6 +6,7 @@ import { getFragmentData } from "@/gql";
 import { taskFragment } from "./graphql/fragments/task";
 import { cookies } from "next/headers";
 import { getCurrentUser } from "../auth/api";
+import { TAGS } from "./consts";
 
 export async function getPublicTasks(
   { offset = 0, limit = 10 } = { offset: 0, limit: 10 },
@@ -14,6 +15,7 @@ export async function getPublicTasks(
     const res = await gqlFetch({
       query: getPublicTasksQuery,
       variables: { skip: offset, limit },
+      tags: [TAGS.tasks],
     }).then((res) => res.body);
     if (res?.taskList) {
       return {
@@ -44,6 +46,7 @@ export async function getUserTasks(): Promise<Result<Task[]>> {
       query: getUserTasksQuery,
       variables: { userId: user._id },
       headers: { Authorization: token },
+      tags: [TAGS.userTasks],
     });
     if (res.body?.getUserTasks) {
       return {

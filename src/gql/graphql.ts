@@ -4877,6 +4877,14 @@ export type UserFragment = { __typename?: 'User', _id: any, email: string, first
 
 export type PermissionFragmentFragment = { __typename?: 'Permission', _id: any, code: string, createdAt?: any | null, description?: string | null, title: string, updatedAt?: any | null } & { ' $fragmentName'?: 'PermissionFragmentFragment' };
 
+export type TaskEditMutationVariables = Exact<{
+  record: UpdateOneTaskInput;
+  filter?: InputMaybe<FilterUpdateOneTaskInput>;
+}>;
+
+
+export type TaskEditMutation = { __typename?: 'Mutation', taskEdit?: { __typename?: 'Task', user_id?: { __typename?: 'User', _id: any } | null } | null };
+
 export type LoginMutationVariables = Exact<{
   email: Scalars['String']['input'];
   password: Scalars['String']['input'];
@@ -5212,6 +5220,15 @@ export const PermissionFragmentFragmentDoc = new TypedDocumentString(`
   updatedAt
 }
     `, {"fragmentName":"PermissionFragment"}) as unknown as TypedDocumentString<PermissionFragmentFragment, unknown>;
+export const TaskEditDocument = new TypedDocumentString(`
+    mutation TaskEdit($record: UpdateOneTaskInput!, $filter: FilterUpdateOneTaskInput) {
+  taskEdit(record: $record, filter: $filter) {
+    user_id {
+      _id
+    }
+  }
+}
+    `) as unknown as TypedDocumentString<TaskEditMutation, TaskEditMutationVariables>;
 export const LoginDocument = new TypedDocumentString(`
     mutation Login($email: String!, $password: String!) {
   login(email: $email, password: $password) {
