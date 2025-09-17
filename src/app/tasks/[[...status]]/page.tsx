@@ -28,5 +28,9 @@ export default async function TasksPage({
   }
   const tasks = res.data;
 
-  return <TasksPageContent tasks={tasks} statusSlug={statusSlug} />;
+  return (
+    <div className="flex w-full flex-col">
+      <TasksPageContent tasks={tasks} statusSlug={statusSlug} />
+    </div>
+  );
 }

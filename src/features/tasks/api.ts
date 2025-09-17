@@ -44,6 +44,7 @@ export async function getPublicTasks({
         }),
       };
     }
+    console.log(res.taskList);
     return { success: false, error: "No tasks found" };
   } catch (error) {}
   return { success: false, error: "Failed to fetch tasks" };

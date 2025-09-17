@@ -15,3 +15,11 @@ export const getUserTasksQuery = graphql(`
     }
   }
 `);
+
+export const getPublicTaskCountQuery = graphql(`
+  query TaskList($filter: FilterFindManyTaskInput, $skip: Int, $limit: Int) {
+    taskList(filter: $filter, skip: $skip, limit: $limit) {
+      ...Task
+    }
+  }
+`);
