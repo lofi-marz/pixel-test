@@ -1,34 +1,32 @@
+import { Button } from "@/components/ui/button";
 import { Card, CardHeader } from "@/components/ui/card";
 import { getCurrentUser } from "@/features/auth/api";
 import { gqlFetch } from "@/features/graphql/api";
 import { getPublicTasks } from "@/features/tasks/api";
-import { TasksDisplay } from "@/features/tasks/components/tasks-display";
+import { TasksBoard } from "@/features/tasks/components/tasks-board";
 import { UserTasksDisplay } from "@/features/tasks/components/user-tasks-display";
 import { DEFAULT_TASKS_LIMIT } from "@/features/tasks/consts";
 import { getPublicTasksQuery } from "@/features/tasks/graphql/queries/task";
 import Image from "next/image";
+import Link from "next/link";
 
-export default async function Home(props: {
-  searchParams?: Promise<{ offset?: string; limit?: string }>;
-}) {
-  const res = await getPublicTasks({ offset: 0, limit: DEFAULT_TASKS_LIMIT });
-  if (!res.success) {
-    return <div>Error: {res.error}</div>;
-  }
-  const tasks = res.data;
+export default async function Home() {
   const user = await getCurrentUser();
   return (
-    <div className="w-full">
-      <div>
-        <h2>Public Tasks</h2>
-        <TasksDisplay tasks={tasks} />
+    <div className="flex h-[calc(100vh-48px)] w-full flex-col items-center justify-center">
+      <div className="-mt-40 grid gap-8">
+        <Button size="lg">
+          <Link href="/tasks">Public Tasks</Link>
+        </Button>
+        {user && (
+          <Button size="lg">
+            <Link href="/">Admin View</Link>
+          </Button>
+        )}
+        <Button size="lg">
+          <Link href="/login">Sign In</Link>
+        </Button>
       </div>
-      {user && (
-        <div>
-          <h2>My tasks</h2>
-          <UserTasksDisplay />
-        </div>
-      )}
     </div>
   );
 }

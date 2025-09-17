@@ -1,6 +1,6 @@
 import { toast } from "sonner";
 import { getUserTasks } from "../api";
-import { TasksDisplay } from "./tasks-display";
+import { TasksBoard } from "./tasks-board";
 
 export async function UserTasksDisplay() {
   const userTasks = await getUserTasks().then((res) => {
@@ -8,5 +8,5 @@ export async function UserTasksDisplay() {
     toast.error(res.error || "Failed to load user tasks");
     return [];
   });
-  return <TasksDisplay tasks={userTasks} />;
+  return <TasksBoard tasks={userTasks} />;
 }

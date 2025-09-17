@@ -28,10 +28,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={cn(geistSans.variable, geistMono.variable)}>
+      <body
+        className={cn(geistSans.variable, geistMono.variable, "min-h-screen")}
+      >
         <Providers>
           <Nav />
-          <main className="flex w-full flex-col items-center px-24 font-sans">
+          <main className="flex w-full grow flex-col items-center px-24 font-sans">
             {children}
           </main>
           <Toaster />
