@@ -11,6 +11,10 @@ export function isGraphQLError(error: unknown): error is GraphQLError {
   const res = graphQLErrorSchema.safeParse(error);
   return res.success;
 }
+
+/**
+ * Type-safe wrapper around Next.js fetch for making GraphQL requests.
+ */
 export async function gqlFetch<Result, Variables>({
   cache = "force-cache",
   headers,

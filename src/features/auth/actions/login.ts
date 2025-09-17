@@ -4,10 +4,12 @@ import { getFragmentData } from "@/gql";
 import { userFragment } from "@/features/tasks/graphql/fragments/user";
 import { loginUserMutation } from "@/features/tasks/graphql/mutations/user";
 import { gqlFetch, isGraphQLError } from "@/features/graphql/api";
-import { ActionResult, AsyncResult, Payload, Result } from "@/types";
-import { LoginMutation } from "@/gql/graphql";
+import { AsyncResult, Result } from "@/types";
 import { cookies } from "next/headers";
 
+/**
+ * Logs in the user with a given email and password, and sets the access token in cookies.
+ */
 export async function loginAction(
   prevState: Result | null,
   formData: FormData,

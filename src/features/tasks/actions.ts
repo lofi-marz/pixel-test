@@ -9,6 +9,9 @@ import { AsyncResult, Result } from "@/types";
 import { revalidateTag } from "next/cache";
 import { TAGS } from "./consts";
 
+/**
+ * Updates the user assigned to a specific task.
+ */
 export async function updateTaskUserAction(
   prevState: unknown,
   {
@@ -37,8 +40,6 @@ export async function updateTaskUserAction(
     revalidateTag(TAGS.userTasks);
 
     return { success: true };
-
-    return { success: false, error: "Failed to update task" };
   } catch (error) {
     console.error("Error updating task:", error);
     return { success: false, error: "Failed to update task" };

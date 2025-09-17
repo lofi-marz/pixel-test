@@ -11,6 +11,9 @@ import { ActionResult, Payload, Result } from "@/types";
 import { LoginMutation, VerifyCodeMutation } from "@/gql/graphql";
 import { redirect } from "next/navigation";
 
+/**
+ * Verifies the OTP sent to a user's email during registration.
+ */
 export async function verifyAction(
   prevState: Result<Payload<VerifyCodeMutation>> | null,
   formData: FormData,

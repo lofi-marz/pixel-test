@@ -4,6 +4,9 @@ import { getCurrentUserQuery } from "../tasks/graphql/queries/user";
 import { getFragmentData } from "@/gql";
 import { userFragment } from "../tasks/graphql/fragments/user";
 
+/**
+ * Fetches the currently authenticated user's details using the access token stored in cookies.
+ */
 export async function getCurrentUser() {
   try {
     const token = (await cookies()).get("accessToken")?.value;

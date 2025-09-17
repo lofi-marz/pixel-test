@@ -3,6 +3,9 @@ import { updateTaskUserAction } from "../actions";
 import { useActionState, useCallback, useEffect, useTransition } from "react";
 import { toast } from "sonner";
 
+/**
+ * Hook to update the user assigned to a task using a server action.
+ */
 export function useUpdateTaskUser({
   userId,
   taskId,
